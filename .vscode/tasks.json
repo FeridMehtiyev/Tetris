@@ -1,0 +1,32 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Build OpenGL Project",
+        "type": "shell",
+        "command": "gcc",
+        "args": [
+          "-g",
+          "src/main.c",
+          "lib/glad.c",               // GLAD loader source file
+          "-o",
+          "opengl_project",           // Output executable
+          "-I./include",              // Include directory for headers
+          "-I./include/glad",         // Include GLAD headers
+          "-I./include/KHR",          // Include KHR platform headers
+          "-I./include/GLFW",         // Include GLFW headers
+          "-L./lib",                  // Add path to your lib directory
+          "-lglfw3",                  // Link GLFW library (ensure GLFW is in ./lib)
+          "-lopengl32",               // Link OpenGL library on Windows (MinGW)
+          "-lm",                      // Link math library
+          "-lpthread",                // Link pthread library (on some systems)
+        ],
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        },
+        "problemMatcher": ["$gcc"],
+        "detail": "Build OpenGL project using GLAD"
+      }
+    ]
+  }
